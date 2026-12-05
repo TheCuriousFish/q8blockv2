@@ -390,7 +390,7 @@ export const COPY = {
         { title: 'ما تستلمه', items: [
           'تقرير بأرقام حقيقية من موقعك: المكالمات والمحادثات والزيارات من نتائج البحث',
           'القيمة التقديرية لزياراتك من نتائج البحث بالريال السعودي',
-          'شهريًا أو كل أسبوعين أو مباشرة، بحسب حجم شركتك',
+          'شهريًا أو كل أسبوعين أو مباشرة',
         ] },
         { title: 'ما نعمله كل شهر', items: [
           'نحسّن صفحاتك ونكتب محتوى محليًا لكل صفحة',
@@ -399,7 +399,7 @@ export const COPY = {
           'نتولى الاستضافة والنطاق والحماية والتحديثات التقنية',
         ] },
       ],
-      groupsNote: 'ما يشمله تقريرك يختلف بحسب باقتك وحجم شركتك، كما في جدول الأسعار.',
+      groupsNote: 'الأرقام في تقريرك من موقعك وحده.',
       conv: { label: 'تواصل العملاء', unit: 'تحويل', wa: 'محادثة واتساب', call: 'اتصال هاتفي', barLabel: 'نسبة الواتساب والاتصال' },
       svc: {
         label: 'التواصل حسب الخدمة', calls: 'اتصال', wa: 'واتساب',
@@ -651,7 +651,7 @@ export const COPY = {
         { title: 'ما هي الخدمة', body: 'نصمم ونبرمج موقعًا إلكترونيًا لنشاطك التجاري، بصفحة مستقلة لكل خدمة تقدمها ولكل منطقة تخدمها، ثم نعمل على ظهوره في نتائج بحث جوجل وفي إجابات مساعدات الذكاء الاصطناعي. العمل يشمل التهيئة الداخلية والتقنية، والمحتوى المكتوب لكل صفحة، وبناء الروابط وسلطة النطاق، ومتابعة شهرية. القائمة الكاملة بما يشمله العمل منشورة على الصفحة الرئيسية.' },
         { title: 'نعمل على ما نبنيه', body: 'لا نتسلم موقعًا بناه غيرنا ونعمل عليه. الأساس التقني والبنية الداخلية هما ما يحددان إن كان العميل سيجد الموقع أصلًا، ولا نستطيع أن نتحمل مسؤولية نتيجة مبنية على أساس لم نضعه. إن كان لديك موقع قائم وتريد استبداله بالكامل بموقع نبنيه من الصفر، فهذا عمل نقوم به ضمن عملنا المعتاد.' },
         { title: 'الأسعار', body: 'يبدأ السعر من 500 ر.س شهريًا، وهو استثمار تقوم به شركتك، ويتراوح بين 500 و5000 ر.س شهريًا. الأسعار كما هي معروضة في قسم الأسعار بالصفحة الرئيسية، وهي المرجع لما تدفعه.' },
-        { title: 'ما نقدمه في الباقة', body: 'بحسب حجم شركتك، تشمل الباقة: الروابط من مواقع أخرى ومجموع قوة النطاق DR، والصفحات المحسّنة، والتسجيل في أدلة محلية، والكلمات المفتاحية المستهدفة، وإجابات الذكاء الاصطناعي المتابَعة، والمنافسين المتابَعين، والصفحات الجديدة، والتقارير، والتدقيق التقني، وتدقيق الصفحات، والدعم ذو الأولوية. ليست كل البنود في كل حجم، ويبيّن جدول الأسعار ما يشمله كل حجم. التقارير شهرية أو كل أسبوعين أو مباشرة بحسب حجم شركتك.' },
+        { title: 'ما نقدمه في الخدمة', body: 'تشمل الخدمة: الروابط من مواقع أخرى ومجموع قوة النطاق DR، والصفحات المحسّنة، والتسجيل في أدلة محلية، والكلمات المفتاحية المستهدفة، وإجابات الذكاء الاصطناعي المتابَعة، والمنافسين المتابَعين، والصفحات الجديدة، والتقارير، والتدقيق التقني، وتدقيق الصفحات، والدعم ذو الأولوية. التقارير شهرية أو كل أسبوعين أو مباشرة.' },
         { title: 'الدفع وخيارات العقد', body: 'الأسعار شهرية. نمنح خصم 10% على عقد 6 أشهر وخصم 20% على عقد 12 شهرًا. شروط الدفع وما يحدث عند التوقف تُتفق عليها معك مباشرة، كما هو مبيّن في بند «ما يُتفق عليه مباشرة» أدناه.' },
         { title: 'الاستضافة والنطاق والحماية', body: 'الاستضافة والنطاق وحماية الموقع وتحديثاته التقنية كلها جزء من الخدمة ونتولاها نحن، فلا تحتاج إلى إدارتها ولا إلى التعامل مع مزود منفصل. والموقع يُبنى لنشاطك التجاري وحده ولا يُستخدم لغيرك.' },
         { title: 'ملفك على جوجل يبقى لك', body: 'إدارة ملف نشاطك التجاري على جوجل ليست ضمن الخدمة. لا نطلب صلاحية الدخول إلى الملف ولا نملكه ولا ندير محتواه. ما نقدمه هو قائمة تعليمات واضحة ينفذها من يدير الملف عندك، ثم نتابع أثر ذلك في نتائج البحث. الملف وحسابه يبقيان تحت سيطرتك بالكامل، خلال العمل معنا وبعده.' },
@@ -812,7 +812,7 @@ export const COPY = {
         { title: 'What you receive', items: [
           'A report with real figures from your site: calls, chats and visits from search results',
           'The estimated value of your search visits, in riyals',
-          'Monthly, bi-weekly or live, depending on your company size',
+          'Monthly, bi-weekly or live',
         ] },
         { title: 'What we do every month', items: [
           'Optimize your pages and write local content for every page',
@@ -821,7 +821,7 @@ export const COPY = {
           'Run the hosting, domain, security and technical updates',
         ] },
       ],
-      groupsNote: 'What your report covers depends on your plan and company size, as set out in the pricing grid.',
+      groupsNote: 'The figures in your report come from your site alone.',
       conv: { label: 'Client conversions', unit: 'conversions', wa: 'WhatsApp chats', call: 'Phone calls', barLabel: 'WhatsApp and call share' },
       svc: {
         label: 'Conversions by service', calls: ['call', 'calls'], wa: 'WhatsApp',
@@ -1018,7 +1018,7 @@ export const COPY = {
         { title: 'What the service is', body: 'We design and code a website for your business, with a dedicated page for every service you offer and every area you cover, then we work on it being found in Google search results and in the answers AI assistants give. The work includes the on page and technical optimisation, the content written for every page, the backlinks and domain authority work, and monthly tracking. The full list of what is included is published on the homepage.' },
         { title: 'We work on what we build', body: 'We do not take over a website somebody else built and work on it. The technical foundation and the internal structure are what decide whether a customer ever finds the site, and we cannot take responsibility for a result built on a foundation we did not lay. If you have an existing website and you want it replaced entirely by one we build from scratch, that is part of our normal work.' },
         { title: 'Price', body: 'Prices start from 500 SAR a month. It is your company’s investment, and it ranges from 500 to 5000 SAR a month. The price in the pricing section of the homepage is the reference for what you pay.' },
-        { title: 'What a package includes', body: 'Depending on your company size, a package includes: links from other websites and their total DR, pages optimized, local directory listings, target keywords, AI answers tracked, tracked competitors, new pages, reporting, technical audit, on-page audit and priority support. Not every item is in every size, and the pricing grid shows what each size includes. Reporting is monthly, bi-weekly or live, depending on your company size.' },
+        { title: 'What the service includes', body: 'The service includes: links from other websites and their total DR, pages optimized, local directory listings, target keywords, AI answers tracked, tracked competitors, new pages, reporting, technical audit, on-page audit and priority support. Reporting is monthly, bi-weekly or live.' },
         { title: 'Payment and contract options', body: 'Prices are monthly. We give 10% off 6 month contracts and 20% off 12 month contracts. Payment terms and what happens if either side wants to stop are agreed with you directly, as set out under “What we agree directly” below.' },
         { title: 'Hosting, domain and security', body: 'Hosting, the domain, site security and the technical updates are all part of the service and we run them, so you do not have to manage any of it or deal with a separate provider. The website is built for your business alone and is not used for anybody else.' },
         { title: 'Your Google profile stays yours', body: 'Managing your Google Business Profile is not part of the service. We do not ask for access to it, we do not own it and we do not run its content. What we provide is a clear checklist for whoever manages the profile on your side, and then we track the effect in the search results. The profile and the account behind it stay entirely under your control, during the work and after it.' },
