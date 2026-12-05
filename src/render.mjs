@@ -450,62 +450,17 @@ export function work(t) {
   </section>`;
 }
 
-/* ── §7b The price. Between §7 Our work and §8 FAQ. Keeps its `#pricing` id
-      and its position; both are linked to and neither moves.
-
-      BUILT TO design/boards/pricing-v2-A.png (build-spec §30). pricing-v2-B,
-      pricing-v2-C, pricing-light and pricing-dark are DEAD boards.
-      Eyebrow, headline, a company-size switch (Small / Medium / Large), then
-      three packages: label, name, price + period, hairline, three check lines,
-      the site's call button. The middle card is weighted by an orange top edge
-      and NOTHING else: no badge, no ribbon, no scale, no "most popular".
-
-      THE SWITCH IS NATIVE RADIO INPUTS, NOT SCRIPT. A fieldset of three
-      `name="psize"` radios with visible labels as the pills: radio-group
-      semantics, arrow-key operation and the checked state come from the
-      browser. All nine prices are in the markup; CSS shows the checked size
-      via :has() (styles.css §7b). Small is `checked` in the HTML, so with no
-      script, and in a browser without :has(), the Small prices show and are
-      correct. Every size's price occupies the same line box, so switching
-      never changes a card's height.
-
-      THE OFFER IS NOT IN THIS SECTION. No 500 one time, no six months, no
-      countdown, no link to /offer/. The CTA is the site's existing call label
-      on the site's tel: href.
-
-      DOM ORDER IS ALWAYS LOW TO HIGH; the grid follows the document direction,
-      so the cards read low to high left to right on /en/ and right to left on /. */
-const PSIZE = ['s', 'm', 'l'];
+/* ── §7b The price. Between §7 Our work and §8 FAQ. Keeps its `#pricing` id and its position.
+      One statement (CEO, 2026-12-05): eyebrow, headline, one lead line with the price from 500 SAR
+      a month and its range, and the contract discounts. The company-size switch and the three
+      package cards are gone. The offer is not in this section. ── */
 export function pricing(t) {
   const p = t.pricing;
-  const sw = p.sizes.map((label, i) => `<input class="psw-in" type="radio" name="psize" id="psize-${PSIZE[i]}" value="${PSIZE[i]}"${i === 0 ? ' checked' : ''}><label class="psw-pill" for="psize-${PSIZE[i]}">${esc(label)}</label>`).join('');
-  const cards = p.plans.map((plan, i) => {
-    const amounts = plan.prices.map((v, k) => `<span class="pa pa-${PSIZE[k]}">${esc(v)}</span>`).join('');
-    /* Up to 8 rows per card; all 3 sizes' values are in the markup and CSS shows the checked one.
-       A row a size does not include carries `no-<size>` and is NOT DRAWN for that size
-       (display:none: no greyed cell, no dash, not in the accessibility tree either). */
-    const features = `<dl class="plan-spec">${p.rowLabels.map((label, r) => {
-      const no = plan.spec.map((sz, k) => (sz[r] == null ? ` no-${PSIZE[k]}` : '')).join('');
-      return `<div class="ps-row${no}"><dt>${esc(label)}</dt><dd>${plan.spec.map((sz, k) => (sz[r] == null
-        ? ''
-        : `<span class="pv pv-${PSIZE[k]}">${esc(sz[r])}</span>`)).join('')}</dd></div>`;
-    }).join('')}</dl>`;
-    return `<li class="plan${i === 1 ? ' plan-featured' : ''}">
-      <p class="plan-tag"><span class="xtag" dir="ltr">${esc(plan.tag)}</span></p>
-      <h3 class="plan-name">${esc(plan.name)}</h3>
-      <p class="plan-price"><span class="plan-amount">${amounts}</span> <span class="plan-unit">${esc(p.tierUnit)}</span></p>
-      ${features}
-      <div class="plan-cta">
-        <a class="btn btn-primary" href="${telHref}">${esc(t.cta.call)}</a>
-      </div>
-    </li>`;
-  }).join('');
   return `<section id="pricing" class="sec">
     <div class="wrap">
       <p class="eyebrow">${esc(p.eyebrow)}</p>
-      <h2 class="h2">${p.h2}</h2>
-      <fieldset class="psw"><legend class="vh">${esc(p.sizesLabel)}</legend>${sw}</fieldset>
-      <ul class="plan-row">${cards}</ul>
+      <h2 class="h2">${esc(p.h2)}</h2>
+      <p class="lead">${p.lead}</p>
       <p class="plan-contract">${p.contract.map((c) => `<span class="pc-item">${esc(c.a)}<b dir="ltr">${c.pct}</b>${esc(c.b)}</span>`).join('<span class="pc-sep" aria-hidden="true"> &middot; </span>')}</p>
     </div>
   </section>`;

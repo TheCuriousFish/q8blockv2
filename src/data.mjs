@@ -170,82 +170,19 @@ export const WORK = [
   { site: 'skyscraperkw.com', url: 'https://skyscraperkw.com/', logo: 'skyscraperkw', isNew: true },
 ];
 
-/* ── PRICES.
-      THE OFFER (2026-10-08, build-spec §33): the first six months are FREE again.
-      The 500-once version (2026-09-30) is gone from the site; `P.six` was removed
-      with it, so no "500" can creep back through this object.
-      THE ONGOING PRICE (locked by Ahmad 2026-10-08, build-spec §30 and §32): three
-      packages x three company sizes, nine monthly prices in PKG below. Ahmad
-      confirmed on 2026-10-08 that these nine are also the offer page's prices,
-      so the offer anchor is "from" the lowest of them, computed, never typed,
-      and B5 prints the same nine through `pricing.plans`.
-
-      CURRENCY LIVES IN `CUR` AND ONLY THERE (build-spec §34, 2026-10-08). The
-      prices are Saudi riyals (Ahmad, 2026-10-08: "my pricing is Reyal Saudi").
-      Until then a US currency sign was assumed from the old site; superseded.
-      The abbreviation is used, never the new riyal sign (U+20C1): Alexandria and
-      most fonts have no glyph for it yet.
-        - `money(n, lang)` is the price inside a sentence: "997 SAR", "997 ر.س".
-        - `CUR.unit` is the small line beside a big numeral (the #pricing cards and
-          the offer B5 boxes): the numeral stays bare, the currency sits in the unit.
-        - `CUR.arWord` is for meta descriptions, where a reader sees plain text.
-
-      BIDI. The old isolate existed only because a symbol BEFORE the digits
-      (a symbol written before the digits) was a neutral and flipped to the wrong side inside Arabic.
-      With the currency AFTER the number there is nothing to flip: the digits
-      resolve to Arabic-Number, keep their own left-to-right order (1,997 stays
-      1,997, the comma is a common separator between digits), and `ر.س` follows
-      them in reading order. Checked in Chrome on 2026-10-08, so sentence prices
-      carry no isolate. `ltr()` stays for the Latin x1 / x3 / x10 labels only. ── */
+/* ── THE PRICE. One statement for the whole company (CEO, 2026-12-05, his words): it starts
+      from 500 SAR a month, it is the company's investment, and it ranges from 500 to 5000 SAR
+      a month. The three packages, the company-size switch and the nine locked prices are gone.
+      The numbers are written in COPY.<lang>.pricing.lead and in the terms and llms.txt lines
+      that repeat that statement. ── */
 export const ltr = (s) => `⁦${s}⁩`;
 export const CUR = {
-  code: 'SAR',            // English, after the number: "997 SAR"
-  ar: 'ر.س',              // Arabic abbreviation, after the number: "997 ر.س"
-  arWord: 'ريال سعودي',   // meta text: "997 ريال سعودي"
-  unit: { ar: 'ر.س شهريًا', en: 'SAR / month', enLong: 'SAR per month' },
+  code: 'SAR',            // English, after the number: "500 SAR"
+  ar: 'ر.س',              // Arabic abbreviation, after the number: "500 ر.س"
+  arWord: 'ريال سعودي',   // meta text: "500 ريال سعودي"
 };
 const num = (n) => n.toLocaleString('en-US');
 export const money = (n, lang = 'en') => `${num(n)} ${lang === 'ar' ? CUR.ar : CUR.code}`;
-//                         [ Small, Medium, Large ]
-const PKG = {
-  maintain: [997, 1997, 2997],
-  expand:   [2497, 4997, 6997],
-  dominate: [4997, 9997, 15997],
-};
-// The bare numerals for the big price slots; the currency is in CUR.unit beside them.
-const pkgPrices = (key) => PKG[key].map(num);
-
-/* ── WHAT EACH CELL INCLUDES (Ahmad, 2026-10-08, revised 2026-10-13). Eight rows, per month, for each
-      package (x1 / x3 / x10) in each company size (Small / Medium / Big). A row the size does
-      not include is null and is NOT DRAWN on that size's card (no greyed row, no dash).
-      The links row shows only the TOTAL DR, never a link count. Prices above are unchanged.
-      Reporting is the same for every x of one size. ── */
-const SPEC = {
-  // dr, pages, directories, target keywords, AI answers tracked, tracked competitors, new pages; one entry per x1/x3/x10
-  s: { dr: [10, 30, 100], pages: [2, 6, 20], dirs: [2, 6, 20], phrases: null, ai: null, comps: null, newp: null, rep: 'monthly', tech: 'monthly', audit: null, prio: false },
-  m: { dr: [20, 60, 200], pages: [3, 9, 30], dirs: [4, 12, 40], phrases: [5, 15, 50], ai: [3, 9, 30], comps: null, newp: null, rep: 'biweekly', tech: 'biweekly', audit: 'monthly', prio: false },
-  l: { dr: [30, 90, 300], pages: [5, 15, 50], dirs: [6, 18, 60], phrases: [10, 30, 100], ai: [6, 18, 60], comps: [5, 15, 50], newp: [5, 15, 50], rep: 'live', tech: 'weekly', audit: 'biweekly', prio: true },
-};
-const REP = {
-  ar: { monthly: 'تقرير شهري', biweekly: 'تقرير كل أسبوعين', live: 'تقارير مباشرة' },
-  en: { monthly: 'Monthly reporting', biweekly: 'Bi-weekly reporting', live: 'Live reporting' },
-};
-// Technical audit and on-page audit: same frequency for every x of one size, like reporting.
-const TECH = {
-  ar: { monthly: 'تدقيق تقني شهري', biweekly: 'تدقيق تقني كل أسبوعين', weekly: 'تدقيق تقني أسبوعي' },
-  en: { monthly: 'Monthly technical audit', biweekly: 'Bi-weekly technical audit', weekly: 'Weekly technical audit' },
-};
-const PRIO = { ar: 'مشمول', en: 'Included' };
-const AUDIT = {
-  ar: { monthly: 'تدقيق صفحات شهري', biweekly: 'تدقيق صفحات كل أسبوعين', weekly: 'تدقيق صفحات أسبوعي' },
-  en: { monthly: 'Monthly on-page audit', biweekly: 'Bi-weekly on-page audit', weekly: 'Weekly on-page audit' },
-};
-/* specFor('ar'|'en', x) -> [Small, Medium, Big], each an array of the 8 row values (string or null). */
-const specFor = (lang, x) => ['s', 'm', 'l'].map((sz) => {
-  const c = SPEC[sz];
-  const v = (a) => (a ? String(a[x]) : null);
-  return [ltr('DR ' + c.dr[x]), v(c.pages), v(c.dirs), v(c.phrases), v(c.ai), v(c.comps), v(c.newp), REP[lang][c.rep], TECH[lang][c.tech], c.audit ? AUDIT[lang][c.audit] : null, c.prio ? PRIO[lang] : null];
-});
 
 /* ── Section 5 / offer B2: the six deliverables, in copy.md's order. Icon
       files are design/icons/v2/<name>-sq.png (512x512, transparent, trimmed to
@@ -322,7 +259,7 @@ export const COPY = {
       },
       terms: {
         title: 'الشروط والأحكام | Q8 block',
-        description: 'الباقات والأسعار وما تشمله الخدمة والدفع وحدود المسؤولية، بلغة واضحة، وما يبقى لك من ملفك على جوجل.',
+        description: 'السعر وما تشمله الخدمة والدفع وحدود المسؤولية، بلغة واضحة، وما يبقى لك من ملفك على جوجل.',
         ogAlt: 'شروط وأحكام خدمة Q8 block',
       },
       privacy: {
@@ -536,23 +473,11 @@ export const COPY = {
           NO SAVINGS FIGURE, NO GEOGRAPHY, here or anywhere. ── */
     pricing: {
       eyebrow: 'الأسعار',
-      // Plain, no highlight: two words in a highlight block read as a button.
-      // The board draws no lead under it, so the lead was deleted (§30).
-      h2: 'اختر خطتك',
-      /* The switch. Small is the default and the no-JS state. */
-      sizesLabel: 'حجم شركتك',
+      h2: 'سعر واحد واضح',
+      /* CEO, 2026-12-05, his words: starts from 500 SAR a month, the company's investment, ranges from 500 to 5000. */
+      lead: 'يبدأ السعر من <bdi dir="ltr">500</bdi> ر.س شهريًا. وهو استثمار تقوم به شركتك، ويتراوح بين <bdi dir="ltr">500</bdi> و<bdi dir="ltr">5000</bdi> ر.س شهريًا.',
       /* Contract discounts, Ahmad 2026-10-08. Digits 6 and 12 on purpose: the words for six months belong to the banner offer only. */
       contract: [{ a: 'خصم ', pct: '10%', b: ' على عقد 6 أشهر' }, { a: 'خصم ', pct: '20%', b: ' على عقد 12 شهرًا' }],
-      sizes: ['شركة صغيرة', 'شركة متوسطة', 'شركة كبيرة'],
-      /* Low to high. This order never changes; direction handles the mirror. */
-      /* The eight rows every card shows (Ahmad 2026-10-08), per month. */
-      rowLabels: ['روابط من مواقع أخرى، مجموع قوة النطاق DR', 'صفحات محسّنة', 'تسجيل في أدلة محلية', 'كلمات مفتاحية مستهدفة', 'إجابات الذكاء الاصطناعي المتابَعة', 'منافسون متابَعون', 'صفحات جديدة', 'التقارير', 'التدقيق التقني', 'تدقيق الصفحات', 'دعم ذو أولوية'],
-      plans: [
-        { tag: ltr('x1'), name: 'باقة الحفاظ', prices: pkgPrices('maintain'), spec: specFor('ar', 0) },
-        { tag: ltr('x3'), name: 'باقة التوسع', prices: pkgPrices('expand'), spec: specFor('ar', 1) },
-        { tag: ltr('x10'), name: 'باقة السيطرة', prices: pkgPrices('dominate'), spec: specFor('ar', 2) },
-      ],
-      tierUnit: CUR.unit.ar,
     },
 
     /* ── 8. FAQ ── */
@@ -723,7 +648,7 @@ export const COPY = {
       blocks: [
         { title: 'ما هي الخدمة', body: 'نصمم ونبرمج موقعًا إلكترونيًا لنشاطك التجاري، بصفحة مستقلة لكل خدمة تقدمها ولكل منطقة تخدمها، ثم نعمل على ظهوره في نتائج بحث جوجل وفي إجابات مساعدات الذكاء الاصطناعي. العمل يشمل التهيئة الداخلية والتقنية، والمحتوى المكتوب لكل صفحة، وبناء الروابط وسلطة النطاق، ومتابعة شهرية. القائمة الكاملة بما يشمله العمل منشورة على الصفحة الرئيسية.' },
         { title: 'نعمل على ما نبنيه', body: 'لا نتسلم موقعًا بناه غيرنا ونعمل عليه. الأساس التقني والبنية الداخلية هما ما يحددان إن كان العميل سيجد الموقع أصلًا، ولا نستطيع أن نتحمل مسؤولية نتيجة مبنية على أساس لم نضعه. إن كان لديك موقع قائم وتريد استبداله بالكامل بموقع نبنيه من الصفر، فهذا عمل نقوم به ضمن عملنا المعتاد.' },
-        { title: 'الباقات والأسعار', body: 'نقدم ثلاث باقات: الحفاظ (x1) والتوسع (x3) والسيطرة (x10)، وتُسعَّر كل باقة بحسب حجم شركتك: صغيرة أو متوسطة أو كبيرة. الأسعار شهرية بالريال السعودي كما هي معروضة في قسم الأسعار بالصفحة الرئيسية، وهي المرجع لما تدفعه ولما تشمله كل باقة.' },
+        { title: 'الأسعار', body: 'يبدأ السعر من 500 ر.س شهريًا، وهو استثمار تقوم به شركتك، ويتراوح بين 500 و5000 ر.س شهريًا. الأسعار كما هي معروضة في قسم الأسعار بالصفحة الرئيسية، وهي المرجع لما تدفعه.' },
         { title: 'ما نقدمه في الباقة', body: 'بحسب حجم شركتك، تشمل الباقة: الروابط من مواقع أخرى ومجموع قوة النطاق DR، والصفحات المحسّنة، والتسجيل في أدلة محلية، والكلمات المفتاحية المستهدفة، وإجابات الذكاء الاصطناعي المتابَعة، والمنافسين المتابَعين، والصفحات الجديدة، والتقارير، والتدقيق التقني، وتدقيق الصفحات، والدعم ذو الأولوية. ليست كل البنود في كل حجم، ويبيّن جدول الأسعار ما يشمله كل حجم. التقارير شهرية أو كل أسبوعين أو مباشرة بحسب حجم شركتك.' },
         { title: 'الدفع وخيارات العقد', body: 'الأسعار شهرية. نمنح خصم 10% على عقد 6 أشهر وخصم 20% على عقد 12 شهرًا. شروط الدفع وما يحدث عند التوقف تُتفق عليها معك مباشرة، كما هو مبيّن في بند «ما يُتفق عليه مباشرة» أدناه.' },
         { title: 'الاستضافة والنطاق والحماية', body: 'الاستضافة والنطاق وحماية الموقع وتحديثاته التقنية كلها جزء من الخدمة ونتولاها نحن، فلا تحتاج إلى إدارتها ولا إلى التعامل مع مزود منفصل. والموقع يُبنى لنشاطك التجاري وحده ولا يُستخدم لغيرك.' },
@@ -799,7 +724,7 @@ export const COPY = {
       },
       terms: {
         title: 'Terms and Services | Q8 block',
-        description: 'Packages and prices, what the service includes, payment and the limits of our responsibility, and what stays yours on your Google profile.',
+        description: 'Pricing, what the service includes, payment and the limits of our responsibility, and what stays yours on your Google profile.',
         ogAlt: 'The terms and services of Q8 block',
       },
       privacy: {
@@ -940,21 +865,9 @@ export const COPY = {
        comment on the Arabic block. */
     pricing: {
       eyebrow: 'Pricing',
-      /* CUT 2026-10-01 (build-spec §28.1). The qualifier and the `.brk`/`.nb`
-         break treatment with it: three words fit on one line at every width, so
-         there is nothing left to plan a break for. See the Arabic block. */
-      h2: 'Choose your plan.',
-      // No lead: the board draws none (build-spec §30).
-      sizesLabel: 'Your company size',
+      h2: 'One clear price.',
+      lead: 'Starts from <bdi dir="ltr">500</bdi> SAR a month. It is your company’s investment, and it ranges from <bdi dir="ltr">500</bdi> to <bdi dir="ltr">5000</bdi> SAR a month.',
       contract: [{ a: '', pct: '10%', b: ' off 6 month contracts' }, { a: '', pct: '20%', b: ' off 12 month contracts' }],
-      sizes: ['Small', 'Medium', 'Large'],
-      rowLabels: ['Links from other websites, total DR', 'Pages optimized', 'Local directory listings', 'Target keywords', 'AI answers tracked', 'Tracked competitors', 'New pages', 'Reporting', 'Technical audit', 'On-page audit', 'Priority support'],
-      plans: [
-        { tag: 'x1', name: 'Maintain', prices: pkgPrices('maintain'), spec: specFor('en', 0) },
-        { tag: 'x3', name: 'Expand', prices: pkgPrices('expand'), spec: specFor('en', 1) },
-        { tag: 'x10', name: 'Dominate', prices: pkgPrices('dominate'), spec: specFor('en', 2) },
-      ],
-      tierUnit: CUR.unit.en,
     },
 
     faq: {
@@ -1102,7 +1015,7 @@ export const COPY = {
       blocks: [
         { title: 'What the service is', body: 'We design and code a website for your business, with a dedicated page for every service you offer and every area you cover, then we work on it being found in Google search results and in the answers AI assistants give. The work includes the on page and technical optimisation, the content written for every page, the backlinks and domain authority work, and monthly tracking. The full list of what is included is published on the homepage.' },
         { title: 'We work on what we build', body: 'We do not take over a website somebody else built and work on it. The technical foundation and the internal structure are what decide whether a customer ever finds the site, and we cannot take responsibility for a result built on a foundation we did not lay. If you have an existing website and you want it replaced entirely by one we build from scratch, that is part of our normal work.' },
-        { title: 'Packages and prices', body: 'We offer three packages: Maintain (x1), Expand (x3) and Dominate (x10), each priced by the size of your company: small, medium or large. Prices are monthly, in Saudi riyals, as shown in the pricing section of the homepage, which is the reference for what you pay and what each package includes.' },
+        { title: 'Price', body: 'Prices start from 500 SAR a month. It is your company’s investment, and it ranges from 500 to 5000 SAR a month. The price in the pricing section of the homepage is the reference for what you pay.' },
         { title: 'What a package includes', body: 'Depending on your company size, a package includes: links from other websites and their total DR, pages optimized, local directory listings, target keywords, AI answers tracked, tracked competitors, new pages, reporting, technical audit, on-page audit and priority support. Not every item is in every size, and the pricing grid shows what each size includes. Reporting is monthly, bi-weekly or live, depending on your company size.' },
         { title: 'Payment and contract options', body: 'Prices are monthly. We give 10% off 6 month contracts and 20% off 12 month contracts. Payment terms and what happens if either side wants to stop are agreed with you directly, as set out under “What we agree directly” below.' },
         { title: 'Hosting, domain and security', body: 'Hosting, the domain, site security and the technical updates are all part of the service and we run them, so you do not have to manage any of it or deal with a separate provider. The website is built for your business alone and is not used for anybody else.' },
